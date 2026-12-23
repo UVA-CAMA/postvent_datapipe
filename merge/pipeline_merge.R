@@ -21,14 +21,14 @@ dict_redcap <- read_parquet("../redcap/data/dict_data_final_redcap.parquet")
 df_merged_redcap <- read_parquet("../redcap/data/data_final_redcap.parquet")
 df_merged_redcap <- assign.dict(df_merged_redcap, dict_redcap, overwrite = TRUE)
 
-print(sum(!is.na(df_merged_redcap$ts_utc)))
+# print(sum(!is.na(df_merged_redcap$ts_utc)))  # ts_utc not used in PostVent (TTT CT mode)
 stopifnot(all(get.dict(df_merged_redcap)$source_file != ""))
 
 # ---- prepare BAP after running "pipeline_bap.r" ----
 dict_bap <- read_parquet("../BAP/data/dict_data_final_bap.parquet")
 df_merged_bap <- read_parquet("../BAP/data/data_final_bap.parquet")
 dict_bap$source_file <- "bap"
-df_merged_bap <- df_merged_bap[, setdiff(colnames(df_merged_bap), "ts_utc")]
+# df_merged_bap <- df_merged_bap[, setdiff(colnames(df_merged_bap), "ts_utc")]  # ts_utc not used in PostVent
 df_merged_bap <- assign.dict(df_merged_bap, dict_bap, overwrite = TRUE)
 
 print(sum(!is.na(df_merged_bap$Desat_80_10_300_avail_dur_sec)))

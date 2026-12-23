@@ -122,10 +122,10 @@ for (csvname in bapcsvlist){
   },silent = T)
 }
 
-for (var in setdiff(colnames(df_merged),c("subjectnbr", "ts_utc", "ts")) ) {
+for (var in setdiff(colnames(df_merged),c("subjectnbr", "ts")) ) {
   attr(df_merged[,var], "source_file") <- "bap"
 }
-df_merged <- df_merged[,setdiff(colnames(df_merged),"ts_utc")]%>% arrange(subjectnbr,ts)
+df_merged <- df_merged %>% arrange(subjectnbr,ts)
 dictionary <- get.dict(df_merged)
 # write.csv(dictionary, paste0(bap_csv_path,"/dict_data_final_bap.csv"), row.names=FALSE)
 # write.csv(df_merged, paste0(bap_csv_path,"/data_final_bap.csv"), row.names=FALSE)

@@ -1,4 +1,4 @@
-# ---- prepare keys data frame (subjectnbr, ts, ts_utc) ----
+# ---- prepare keys data frame (subjectnbr, ts) ----
 prep_df_keys <- function(data_folder_path) {
   
   # ---- get starting date from baseline dataset ----
@@ -29,7 +29,7 @@ prep_df_keys <- function(data_folder_path) {
   
   df <- merge(df, df_base, by = "subjectnbr", all.x = TRUE)
   df <- derive_vars(df)
-  df <- df[,intersect(colnames(df), c("subjectnbr", "ts", "ts_utc"))]
+  df <- df[,intersect(colnames(df), c("subjectnbr", "ts"))]
   
   attr(df$subjectnbr, "varname")<-"subjectnbr"
   attr(df$subjectnbr, "label")<-"PostVent study ID"

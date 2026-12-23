@@ -1075,27 +1075,28 @@ derive_vars <- function(data, decode_levels=TRUE){
   
   
   
-  tryCatch({
-    
-    # specify var to derive and dependent vars
-    stopifnot(is.null(data$ts_utc)) # baby_birth_timestamp_utc 
-    from_cols <- c("baby_birth_timestamp_local","baby_birth_timestamp_utc", "ts")
-    stopifnot(all(from_cols %in% colnames(data)))
-    
-    # derive numerator
-    data$ts_utc <- as.character( as.Date(data$ts) + as.numeric(as.Date(data$baby_birth_timestamp_utc) - as.Date(data$baby_birth_timestamp_local)) )
-    stopifnot( sum(as.Date(data$ts_utc) - as.Date(data$ts)>0)>0)
-    print(paste0(sum(as.Date(data$ts_utc) - as.Date(data$ts)>0), " infant days have ts_utc different than ts"))
-    # derive denominator
-    
-    # assign attributes
-    attr(data$ts_utc, "label") <- "Calender date since birth (UTC)"
-    attr(data$ts_utc, "type") <- "key"
-    attr(data$ts_utc, "unit") <- ""
-    attr(data$ts_utc, "unique_per_sbj") <- FALSE
-    attr(data$ts_utc, "from_cols") <- paste0(from_cols, collapse = ";")
-    
-  }, error = function(e){ print(e) })
+  # --- ts_utc (not needed: PostVent uses TTT CT mode, merge on local ts) ---
+  # tryCatch({
+  #   
+  #   # specify var to derive and dependent vars
+  #   stopifnot(is.null(data$ts_utc)) # baby_birth_timestamp_utc 
+  #   from_cols <- c("baby_birth_timestamp_local","baby_birth_timestamp_utc", "ts")
+  #   stopifnot(all(from_cols %in% colnames(data)))
+  #   
+  #   # derive numerator
+  #   data$ts_utc <- as.character( as.Date(data$ts) + as.numeric(as.Date(data$baby_birth_timestamp_utc) - as.Date(data$baby_birth_timestamp_local)) )
+  #   stopifnot( sum(as.Date(data$ts_utc) - as.Date(data$ts)>0)>0)
+  #   print(paste0(sum(as.Date(data$ts_utc) - as.Date(data$ts)>0), " infant days have ts_utc different than ts"))
+  #   # derive denominator
+  #   
+  #   # assign attributes
+  #   attr(data$ts_utc, "label") <- "Calender date since birth (UTC)"
+  #   attr(data$ts_utc, "type") <- "key"
+  #   attr(data$ts_utc, "unit") <- ""
+  #   attr(data$ts_utc, "unique_per_sbj") <- FALSE
+  #   attr(data$ts_utc, "from_cols") <- paste0(from_cols, collapse = ";")
+  #   
+  # }, error = function(e){ print(e) })
   
   
   tryCatch({
