@@ -1,0 +1,19 @@
+Here is the instruction on how to get the following .csv from Redcap. In Redcap, go to Data Dictionary "Codebook", expand "instruments" dropdown. This is the pairs of instruments and events. Then, go to "data export", click on "make custom selections", can choose pairwise instrument and events listed above, and export as .csv file, rename it.
+
+prnt.csv: instrument "Parental Baseline Data Form", events "Baseline"
+brea.csv: instrument "Early Brain Imaging Form", events "Early HUS"
+brla.csv: instrument "Late Brain Imaging Form", events "Late HUS/MRI"
+ques.csv: instrument "Biorepository Questionnaires 52 Week Visit", events "52 weeks"
+base.csv: instrument "Babys Baseline Data Form", events "baseline"
+died.csv: instrument "Record of Death Form", events "crm__chart_review"
+exit.csv: instrument "Study Exit Form", events "crm__chart_review"
+dscg.csv: instrument "Discharge From Hospital Form To Be Completed At St", events "crm__chart_review)"
+resp.csv: instrument "Daily Respiratory Data Form 19 Weeks", events "week_1...week_19""
+meds.csv: instrument "Medication Categories Form X190", events "ongoing_or_anytime"
+outc.csv: instrument "Results Form - LDCC Only", events "crm__chart_review"
+
+
+study site id mapping, patient id start at 
+3 - alabama
+5 - washu
+2 for redcap and 4 for bap - northwestern

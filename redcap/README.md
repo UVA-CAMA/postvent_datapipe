@@ -16,6 +16,7 @@
 | brla.csv   | Late Brain Imaging Form                            | Late HUS/MRI          |
 | dscg.csv   | Discharge From Hospital Form To Be Completed At St | crm__chart_review     |
 | outc.csv   | Results Form - LDCC Only                           | crm__chart_review     |
+| died.csv   | Record of Death Form                               | crm__chart_review     |
 | exit.csv   | Study Exit Form                                    | crm__chart_review     |
 | ques.csv   | Biorepository Questionnaires 52 Week Visit         | 52 weeks              |
 

@@ -148,63 +148,45 @@ derive_vars <- function(data, decode_levels=TRUE){
   }, error = function(e){ print(e) } )
   
   
-  tryCatch({
-    
-    # specify var to derive and dependent vars
-    stopifnot(is.null(data$fenton_pct_weight)) # fenton_pct_weight (compatible 10th Fenton percentile weight based on gaweeks and gender) numeric
-    from_cols <- c("baby_gaweeks","baby_gender")
-    stopifnot(all(from_cols %in% colnames(data)))
-    
-    # derive numerator
-    fenton <- read.csv("./data/fenton10pct.csv") # read fenton table csv
-    data$fenton_pct_weight <- NA
-    for (id in c(data$subjectnbr)){
-      gender <- unique( as.numeric( as.character( data$baby_gender[data$subjectnbr==id] )))
-      gaweeks <- unique( as.numeric( as.character( data$baby_gaweeks[data$subjectnbr==id] )))
-      if (!is.na(gender) & !is.na(gaweeks)){
-        if (gender == 1){ # 1-male
-          data$fenton_pct_weight[data$subjectnbr==id]<- fenton$boy_10th[fenton$ga_weeks==gaweeks]
-        }
-        if (gender == 2){ # 2-female
-          data$fenton_pct_weight[data$subjectnbr==id]<- fenton$girl_10th[fenton$ga_weeks==gaweeks]
-        }
-      }
-    }
-    
-    # derive denominator
-    
-    # assign attributes
-    attr(data$fenton_pct_weight, "label") <- "10th Fenton weight given gaweeks and gender"
-    attr(data$fenton_pct_weight, "type") <- "num"
-    attr(data$fenton_pct_weight, "unit") <- ""
-    attr(data$fenton_pct_weight, "unique_per_sbj") <- TRUE
-    attr(data$fenton_pct_weight, "from_cols") <- paste0(from_cols, collapse = ";")
-  },  error = function(e){ print(e) } )
-  
-  tryCatch({
-    
-    # specify var to derive and dependent vars
-    stopifnot(is.null(data$baby_weight_under_fenton_10pct))# < 10% percentile weight (Fenton) 01 logic
-    from_cols <- c("fenton_pct_weight")
-    stopifnot(all(from_cols %in% colnames(data)))
-    
-    # derive numerator
-    data$baby_weight_under_fenton_10pct <- ifelse(data$baby_weight < data$fenton_pct_weight, 1, 2)
-    data$baby_weight_under_fenton_10pct <- factor(data$baby_weight_under_fenton_10pct, levels=c(2, 1))
-    # derive denominator
-    data$baby_weight_under_fenton_10pct[which(is.na(data$fenton_pct_weight) )]  <- NA
-    
-    # assign attributes
-    attr(data$baby_weight_under_fenton_10pct, "label") <- "< 10% percentile weight (Fenton) tag"
-    attr(data$baby_weight_under_fenton_10pct, "type") <- "fct"
-    attr(data$baby_weight_under_fenton_10pct,"unique_per_sbj") <- TRUE
-    attr(data$baby_weight_under_fenton_10pct, "from_cols") <- paste0(from_cols, collapse = ";")
-    
-    if (decode_levels){
-      data$baby_weight_under_fenton_10pct_factor <- factor(data$baby_weight_under_fenton_10pct, levels=c(2, 1))
-      levels(data$baby_weight_under_fenton_10pct_factor) <- c("No", "Yes")
-    }
-  },  error = function(e){ print(e) } )
+  # # --- fenton_pct_weight (removed: fenton10pct.csv no longer required) ---
+  # tryCatch({
+  #   stopifnot(is.null(data$fenton_pct_weight))
+  #   from_cols <- c("baby_gaweeks","baby_gender")
+  #   stopifnot(all(from_cols %in% colnames(data)))
+  #   fenton <- read.csv("./data/fenton10pct.csv")
+  #   data$fenton_pct_weight <- NA
+  #   for (id in c(data$subjectnbr)){
+  #     gender <- unique( as.numeric( as.character( data$baby_gender[data$subjectnbr==id] )))
+  #     gaweeks <- unique( as.numeric( as.character( data$baby_gaweeks[data$subjectnbr==id] )))
+  #     if (!is.na(gender) & !is.na(gaweeks)){
+  #       if (gender == 1){ data$fenton_pct_weight[data$subjectnbr==id]<- fenton$boy_10th[fenton$ga_weeks==gaweeks] }
+  #       if (gender == 2){ data$fenton_pct_weight[data$subjectnbr==id]<- fenton$girl_10th[fenton$ga_weeks==gaweeks] }
+  #     }
+  #   }
+  #   attr(data$fenton_pct_weight, "label") <- "10th Fenton weight given gaweeks and gender"
+  #   attr(data$fenton_pct_weight, "type") <- "num"
+  #   attr(data$fenton_pct_weight, "unit") <- ""
+  #   attr(data$fenton_pct_weight, "unique_per_sbj") <- TRUE
+  #   attr(data$fenton_pct_weight, "from_cols") <- paste0(from_cols, collapse = ";")
+  # },  error = function(e){ print(e) } )
+  #
+  # # --- baby_weight_under_fenton_10pct (depends on fenton_pct_weight above) ---
+  # tryCatch({
+  #   stopifnot(is.null(data$baby_weight_under_fenton_10pct))
+  #   from_cols <- c("fenton_pct_weight")
+  #   stopifnot(all(from_cols %in% colnames(data)))
+  #   data$baby_weight_under_fenton_10pct <- ifelse(data$baby_weight < data$fenton_pct_weight, 1, 2)
+  #   data$baby_weight_under_fenton_10pct <- factor(data$baby_weight_under_fenton_10pct, levels=c(2, 1))
+  #   data$baby_weight_under_fenton_10pct[which(is.na(data$fenton_pct_weight) )]  <- NA
+  #   attr(data$baby_weight_under_fenton_10pct, "label") <- "< 10% percentile weight (Fenton) tag"
+  #   attr(data$baby_weight_under_fenton_10pct, "type") <- "fct"
+  #   attr(data$baby_weight_under_fenton_10pct,"unique_per_sbj") <- TRUE
+  #   attr(data$baby_weight_under_fenton_10pct, "from_cols") <- paste0(from_cols, collapse = ";")
+  #   if (decode_levels){
+  #     data$baby_weight_under_fenton_10pct_factor <- factor(data$baby_weight_under_fenton_10pct, levels=c(2, 1))
+  #     levels(data$baby_weight_under_fenton_10pct_factor) <- c("No", "Yes")
+  #   }
+  # },  error = function(e){ print(e) } )
   
   tryCatch({
     # specify var to derive and dependent vars

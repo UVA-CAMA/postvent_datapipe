@@ -11,7 +11,6 @@ library(ggalluvial)
 tryCatch(setwd(dirname(rstudioapi::getSourceEditorContext()$path)),
          error = function(e) message("Could not auto-detect script path. Set working directory to merge/ before running."))
 dir.create("./data", showWarnings = FALSE)
-file.copy("../redcap/data/fenton10pct.csv", "./data/fenton10pct.csv", overwrite = TRUE)
 
 # ---- source global functions ----
 path <- "../redcap/prepare/functions"
