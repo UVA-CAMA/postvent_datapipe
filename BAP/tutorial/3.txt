@@ -1,0 +1,5 @@
+get all daily / hourly / 10min aggregate BAP algorithm results using TTT.
+
+run "prepare/pipeline_bap.R" script
+
+after this, you will find "data_final_bap.parquet" and "dict_data_final_bap.parquet" under your data dir

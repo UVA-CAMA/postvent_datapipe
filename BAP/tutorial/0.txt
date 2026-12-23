@@ -1,0 +1,1 @@
+install latest version of TTT from github: https://github.com/JiaxingQiu/TagsToTable/releases/tag/v1.2
