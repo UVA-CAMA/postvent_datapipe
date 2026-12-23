@@ -71,7 +71,7 @@ df_exit <- prep_df("exit", decode_levels=TRUE, data_folder_path=path, drv_vars =
 stopifnot(all(intersect(colnames(df_exit), colnames(df_keys))%in%c("subjectnbr")))
 stopifnot(all(!get.dict(df_exit)[,'source_file']==""))
 df_meds <- prep_df("meds_daily", data_folder_path=path, drv_vars = TRUE)
-# write.csv(df_meds, "./data/df_meds_daily_org.csv", row.names = FALSE)
+write.csv(df_meds, "./data/df_meds_daily_org.csv", row.names = FALSE)
 stopifnot(all(intersect(colnames(df_meds), colnames(df_keys))%in%c("subjectnbr", "ts")))
 stopifnot(all(!get.dict(df_meds)[,'source_file']==""))
 df_dscg <- prep_df("dscg", decode_levels=TRUE, data_folder_path=path, drv_vars = TRUE)

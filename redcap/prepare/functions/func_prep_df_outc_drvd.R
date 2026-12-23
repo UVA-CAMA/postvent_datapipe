@@ -4,9 +4,7 @@ prep_df_outc_drvd <- function(decode_levels=FALSE, data_folder_path="./data"){
   df_exit <- prep_df_redcap("exit", data_folder_path=data_folder_path)
   df_dscg <- prep_df_redcap("dscg", data_folder_path=data_folder_path)
   df_resp <- prep_df_redcap("resp", data_folder_path=data_folder_path)[,c('subjectnbr', 'dtresp','suppox_ynunk', 'suppox_nosupp')]
-  #df_meds_daily_org <- prep_df_meds_daily(data_folder_path=data_folder_path)#4/21
-  #write.csv(df_meds_daily_org,"./data/df_meds_daily_org.csv",row.names = FALSE)
-  df_meds_daily_org <- read.csv("./data/df_meds_daily_org.csv",stringsAsFactors = FALSE)
+  df_meds_daily_org <- read.csv(paste0(data_folder_path,"/df_meds_daily_org.csv"),stringsAsFactors = FALSE)
   df_meds_daily <- df_meds_daily_org[,c('subjectnbr','ts', paste0("medlist___",c(1:15),"___doses_tag"))]
   colnames(df_meds_daily) <- c('subjectnbr','ts', paste0("medlist___",c(1:15)))
   df_base  <- subset_df(df_base, "40w")
