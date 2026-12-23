@@ -1,0 +1,5 @@
+2026-12-23
+  - BAP pipeline run: 72 subjects, 1,462,026 rows, 93 columns (13 algorithms)
+  - Northwestern (4xxx): 51 subjects
+  - WashU (5xxx): 21 subjects
+  - Alabama (3xxx): 0 subjects — no BAP data available for Alabama site

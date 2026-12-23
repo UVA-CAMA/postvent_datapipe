@@ -34,6 +34,16 @@ df_merged_bap <- assign.dict(df_merged_bap, dict_bap, overwrite = TRUE)
 print(sum(!is.na(df_merged_bap$Desat_80_10_300_avail_dur_sec)))
 stopifnot(all(get.dict(df_merged_bap)$source_file != ""))
 
+# ---- remap BAP IDs to REDCap IDs ----
+# Northwestern: BAP uses 4xxx, REDCap uses 2xxx
+df_merged_bap$subjectnbr <- ifelse(
+  startsWith(df_merged_bap$subjectnbr, "4"),
+  sub("^4", "2", df_merged_bap$subjectnbr),
+  df_merged_bap$subjectnbr
+)
+cat("BAP subjects after ID remap:", length(unique(df_merged_bap$subjectnbr)), "\n")
+cat("Shared subjects:", length(intersect(unique(df_merged_redcap$subjectnbr), unique(df_merged_bap$subjectnbr))), "\n")
+
 # ---- merge 2 sources ----
 print(intersect(colnames(df_merged_redcap), colnames(df_merged_bap)))
 stopifnot(setequal(intersect(colnames(df_merged_redcap), colnames(df_merged_bap)), c("subjectnbr", "ts")))

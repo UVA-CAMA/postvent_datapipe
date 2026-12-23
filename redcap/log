@@ -1,0 +1,5 @@
+2026-12-23
+  - REDCap pipeline run: 46 subjects
+  - Northwestern (2xxx): 34 subjects
+  - Alabama (3xxx): 3 subjects
+  - WashU (5xxx): 9 subjects — all 9 missing exit_date (data still being collected, capped at today)
