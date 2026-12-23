@@ -1952,7 +1952,7 @@ derive_vars <- function(data, decode_levels=TRUE){
       attr(data[[new_varname]], "type") <- "fct"
     }
     # unit
-    if(attr(data[[new_varname]], "type")=="fct"){
+    if(!is.null(attr(data[[new_varname]], "type")) && attr(data[[new_varname]], "type")=="fct"){
       # attribute -- unit 
       if(all(unique(as.character(data[[new_varname]]))%in%c("0","1"))){ # if all the values are either 0 or 1 with no missingness
         attr(data[[new_varname]], "unit") <- "tag01"
