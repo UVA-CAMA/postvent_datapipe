@@ -1,0 +1,7 @@
+2026-12-23
+  - Merge pipeline run: 46 subjects, 22,731 rows, 698 columns
+  - Northwestern (2xxx): 34, Alabama (3xxx): 3, WashU (5xxx): 9
+  - BAP data matched to 42 of 46 subjects (2,514 rows with BAP coverage)
+  - 4 subjects have REDCap only (no BAP monitoring data yet)
+  - Merge key: subjectnbr + ts (local CT date)
+  - BAP ID remap applied: Northwestern 4xxx → 2xxx
