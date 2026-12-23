@@ -27,7 +27,7 @@ prep_df_keys <- function(data_folder_path) {
     }
   } 
   
-  df <- merge(df, df_base)
+  df <- merge(df, df_base, by = "subjectnbr", all.x = TRUE)
   df <- derive_vars(df)
   df <- df[,intersect(colnames(df), c("subjectnbr", "ts", "ts_utc"))]
   
