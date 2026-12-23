@@ -1,8 +1,12 @@
 rm(list = ls())
+
+# ---- set working directory ----
+tryCatch(setwd(dirname(rstudioapi::getSourceEditorContext()$path)),
+         error = function(e) message("Could not auto-detect script path. Set working directory to BAP/prepare/ before running."))
+
 library(dplyr)
 library(arrow)
 
-# Run with working directory = BAP/prepare/
 bap_csv_path = "../data" # bap csv data path
 source("func_dictup.R")
 df_merged <- NULL # initiate the final table

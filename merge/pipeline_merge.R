@@ -8,7 +8,8 @@ library(rms)
 library(ggalluvial)
 
 # ---- set working directory ----
-# Run with working directory = merge/
+tryCatch(setwd(dirname(rstudioapi::getSourceEditorContext()$path)),
+         error = function(e) message("Could not auto-detect script path. Set working directory to merge/ before running."))
 dir.create("./data", showWarnings = FALSE)
 file.copy("../redcap/data/fenton10pct.csv", "./data/fenton10pct.csv", overwrite = TRUE)
 

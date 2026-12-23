@@ -1,5 +1,9 @@
 rm(list = ls())
 
+# ---- set working directory ----
+tryCatch(setwd(dirname(dirname(rstudioapi::getSourceEditorContext()$path))),
+         error = function(e) message("Could not auto-detect script path. Set working directory to redcap/ before running."))
+
 # ---- prepare package ----
 library(dplyr)
 library(ggplot2)
@@ -10,8 +14,6 @@ library(ggalluvial)
 library(arrow)
 
 # ---- source global functions -----
-
-# Run with working directory = redcap/
 path = "./prepare/functions"
 flst = list.files(path)
 sapply(c(paste(path,flst,sep="/")), source, .GlobalEnv)
